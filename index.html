@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sakhawat Islam | Automation tools, Facebook ads and affiliate marketing</title>
+<meta name="description" content="Sakhawat Islam builds desktop tools that run your daily Facebook work on their own, runs Facebook ad campaigns built to sell, and does affiliate marketing.">
+<meta property="og:title" content="Sakhawat Islam | Automation tools, Facebook ads and affiliate marketing">
+<meta property="og:description" content="Desktop automation tools, Facebook ad campaigns, affiliate marketing, websites and SEO.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sakhawatdt.github.io/">
+<meta property="og:image" content="https://sakhawatdt.github.io/sakhawat.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --lime:#D1D855;      /* the wall in Sakhawat's photo */
+  --lime-d:#B9C03A;
+  --bean:#2E211B;      /* his shirt: main text + dark sections */
+  --bean-2:#3D2D25;
+  --cobalt:#1E47D8;    /* the trim on his chair */
+  --paper:#F3F4EF;
+  --white:#FFFFFF;
+  --mute:#6E655F;
+  --rule:#DEDDD3;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--bean);font:17px/1.6 "Instrument Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--cobalt);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:Syne,sans-serif;line-height:1.02;letter-spacing:-.025em}
+
+/* nav */
+.nav{display:flex;align-items:center;justify-content:space-between;padding:24px 0}
+.mark{font-family:Syne;font-weight:800;font-size:22px;text-decoration:none;display:flex;align-items:center;gap:10px}
+.mark span{width:12px;height:12px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 3px var(--bean)}
+.nav-links{display:flex;gap:32px;font-size:15px;color:var(--mute)}
+.nav-links a{text-decoration:none}
+.nav-links a:hover{color:var(--bean)}
+.btn{display:inline-flex;align-items:center;gap:10px;font:600 16px "Instrument Sans";padding:15px 26px;border-radius:999px;text-decoration:none;border:0;cursor:pointer;transition:background .2s,color .2s,transform .2s}
+.btn-dark{background:var(--bean);color:var(--paper)}
+.btn-dark:hover{background:var(--cobalt);transform:translateY(-2px)}
+.btn-line{color:var(--bean);box-shadow:inset 0 0 0 1.5px var(--bean)}
+.btn-line:hover{background:var(--bean);color:var(--paper)}
+.btn-sm{padding:10px 18px;font-size:15px}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.15fr 1fr;gap:64px;align-items:center;padding:40px 0 150px}
+.hero>div{min-width:0}
+.hello{display:flex;align-items:center;gap:12px;font-weight:600;margin-bottom:22px}
+.hello img{width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:50% 25%;border:2px solid var(--bean)}
+.hero h1{font-size:clamp(38px,5.2vw,74px);font-weight:700;margin-bottom:28px}
+.hero h1 .hl{background:linear-gradient(transparent 62%,var(--lime) 62%,var(--lime) 92%,transparent 92%);padding:0 .06em}
+.hero p{font-size:19px;color:var(--mute);max-width:29em;margin-bottom:34px}
+.hero .btns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:38px}
+.roles{display:flex;flex-wrap:wrap;gap:8px}
+.roles span{font-size:14px;font-weight:600;padding:7px 14px;border-radius:999px;background:var(--white);box-shadow:inset 0 0 0 1px var(--rule)}
+
+.portrait{position:relative;background:var(--lime);border-radius:40px 40px 40px 160px;aspect-ratio:614/718;max-width:520px;justify-self:end;width:100%}
+.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.badge{position:absolute;top:-34px;right:-34px;width:150px;height:150px;border-radius:50%;background:var(--bean);display:grid;place-items:center;z-index:3}
+.badge svg{position:absolute;inset:0;animation:spin 22s linear infinite}
+.badge text{fill:var(--paper);font:600 12.4px "Instrument Sans";letter-spacing:.14em}
+.badge b{width:46px;height:46px;border-radius:50%;background:var(--lime);display:grid;place-items:center;font:800 18px Syne;color:var(--bean)}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* the machine, overlapping the portrait */
+.machine{position:absolute;left:-110px;bottom:-104px;width:320px;background:var(--bean);color:#fff;border-radius:22px;padding:18px;box-shadow:0 30px 60px -24px rgba(46,33,27,.6);z-index:2}
+.m-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:13px;color:#CBBFB6}
+.m-head b{color:#fff;font-weight:600;font-size:14px}
+.live{display:inline-flex;align-items:center;gap:7px}
+.live:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--lime);animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.25}}
+.task{background:var(--bean-2);border-radius:12px;padding:10px 12px;margin-bottom:7px;display:grid;grid-template-columns:28px 1fr auto;gap:11px;align-items:center;transition:background .4s}
+.task .ic{width:28px;height:28px;border-radius:8px;background:#4B3A31;display:grid;place-items:center;font-size:13px}
+.task .t{font-size:13.5px;font-weight:500}
+.task .bar{height:4px;border-radius:9px;background:#4B3A31;margin-top:6px;overflow:hidden}
+.task .bar span{display:block;height:100%;width:0;background:#8FA8FF;border-radius:9px}
+.task .st{font-size:12px;color:#CBBFB6;min-width:44px;text-align:right}
+.task.done .bar span{background:var(--lime)}
+.task.done .st{color:var(--lime);font-weight:600}
+.task.done .ic{background:var(--lime);color:var(--bean);font-weight:700}
+.m-foot{display:flex;justify-content:space-between;align-items:baseline;margin-top:10px;font-size:13px;color:#CBBFB6}
+.m-foot strong{font:800 24px Syne;color:var(--lime)}
+
+/* generic blocks */
+.block{padding:110px 0}
+.h2{font-size:clamp(32px,4.4vw,58px);font-weight:700;margin-bottom:18px;max-width:13em}
+.lede{color:var(--mute);font-size:18px;max-width:34em;margin-bottom:56px}
+.dark{background:var(--bean);color:var(--paper)}
+.dark .lede{color:#CBBFB6}
+.white{background:var(--white)}
+
+/* skills board */
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.col{background:var(--bean-2);border-radius:26px;padding:30px 28px 18px}
+.col h3{font-size:26px;margin-bottom:6px;color:var(--lime)}
+.col>p{color:#CBBFB6;font-size:15px;margin-bottom:20px}
+.skill{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-top:1px solid #54423A}
+.skill b{font-weight:600}
+.skill small{color:#B3A79E;font-size:14px;text-align:right}
+.skill.new b:after{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--lime);margin-left:8px;vertical-align:middle}
+
+/* services tabs */
+.tabs{display:grid;grid-template-columns:330px 1fr;gap:36px;align-items:start}
+.tab-list{display:flex;flex-direction:column;gap:6px}
+.tab{all:unset;cursor:pointer;padding:19px 22px;border-radius:18px;font:700 21px Syne;color:var(--mute);transition:background .25s,color .25s;display:flex;justify-content:space-between;align-items:center}
+.tab:hover{color:var(--bean);background:var(--paper)}
+.tab[aria-selected="true"]{background:var(--lime);color:var(--bean)}
+.tab[aria-selected="true"]:after{content:"";width:22px;height:2px;background:var(--bean)}
+.tab:focus-visible{outline:3px solid var(--cobalt);outline-offset:2px}
+.panel{background:var(--paper);border-radius:30px;padding:46px;min-height:360px}
+.panel[hidden]{display:none}
+.panel.show{animation:panelIn .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes panelIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.panel h3{font-size:clamp(28px,3vw,38px);margin-bottom:14px;max-width:15em}
+.panel>p{color:var(--mute);max-width:36em;margin-bottom:28px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips li{list-style:none;background:var(--white);border-radius:999px;padding:10px 18px;font-size:15px;font-weight:500;box-shadow:inset 0 0 0 1px var(--rule)}
+
+/* work */
+.feature{background:var(--cobalt);color:#fff;border-radius:34px;padding:50px;display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center;margin-bottom:30px}
+.feature h3{font-size:clamp(28px,3.6vw,46px);margin-bottom:14px}
+.feature p{color:#D6DEFF;font-size:18px}
+.feature .kind{display:inline-block;background:var(--lime);color:var(--bean);font-size:14px;font-weight:600;padding:5px 14px;border-radius:999px;margin-bottom:18px}
+.tool-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tool-grid span{background:rgba(255,255,255,.12);border-radius:12px;padding:14px;font-size:14px;font-weight:500}
+.index{border-top:2px solid var(--bean)}
+.row{border-bottom:1px solid var(--rule)}
+.row button{all:unset;cursor:pointer;width:100%;box-sizing:border-box;display:grid;grid-template-columns:1fr 160px 40px;align-items:center;gap:20px;padding:26px 6px}
+.row button:focus-visible{outline:3px solid var(--cobalt);outline-offset:-3px}
+.row .name{font:700 clamp(22px,2.6vw,30px) Syne;transition:transform .3s}
+.row button:hover .name{transform:translateX(8px)}
+.row .kind2{font-size:15px;color:var(--mute)}
+.row .plus{width:34px;height:34px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--bean);position:relative;transition:background .25s,transform .35s}
+.row .plus:before,.row .plus:after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1.5px;background:var(--bean);transform:translate(-50%,-50%)}
+.row .plus:after{transform:translate(-50%,-50%) rotate(90deg)}
+.row[data-open] .plus{background:var(--lime);transform:rotate(45deg);box-shadow:none}
+.detail{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s ease}
+.row[data-open] .detail{grid-template-rows:1fr}
+.detail>div{overflow:hidden}
+.detail p{padding:0 6px 28px;color:var(--mute);max-width:40em}
+.detail a{color:var(--cobalt);font-weight:600}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;counter-reset:n}
+.step{position:relative;padding-top:60px}
+.step:before{counter-increment:n;content:counter(n);position:absolute;top:0;left:0;width:42px;height:42px;border-radius:50%;background:var(--lime);color:var(--bean);display:grid;place-items:center;font:800 18px Syne}
+.step:after{content:"";position:absolute;top:21px;left:54px;right:-16px;height:1.5px;background:var(--rule)}
+.step:last-child:after{display:none}
+.step h3{font-size:22px;margin-bottom:8px}
+.step p{color:var(--mute);font-size:16px}
+
+/* contact */
+.cta{background:var(--lime);border-radius:44px;padding:64px 56px;display:grid;grid-template-columns:auto 1.2fr 1fr;gap:44px;align-items:center}
+.cta .face{width:150px;height:150px;border-radius:50%;object-fit:cover;object-position:50% 22%;border:4px solid var(--bean)}
+.cta h2{font-size:clamp(30px,3.8vw,50px);font-weight:700}
+.cta p{font-size:18px;margin-top:16px;max-width:24em}
+.ways{display:flex;flex-direction:column;gap:10px}
+.way{display:flex;justify-content:space-between;align-items:center;background:var(--bean);color:#fff;text-decoration:none;padding:19px 24px;border-radius:18px;font-weight:600;transition:transform .2s,background .2s}
+.way small{color:#CBBFB6;font-weight:400;font-size:14px}
+.way:hover{transform:translateX(6px);background:var(--cobalt)}
+.way:hover small{color:#D6DEFF}
+footer{padding:44px 0;color:var(--mute);font-size:15px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+@media (max-width:1020px){
+  .hero,.tabs,.feature{grid-template-columns:1fr}
+  .cta{grid-template-columns:1fr;gap:28px}
+  .board{grid-template-columns:1fr}
+  .portrait{justify-self:center;margin-bottom:250px}
+  .machine{left:14px;right:14px;bottom:-240px;width:auto}
+  .badge{top:-18px;right:0;width:108px;height:108px}
+  .badge text{font-size:10px}
+  .nav-links{display:none}
+  .steps{grid-template-columns:1fr 1fr;row-gap:40px}
+  .step:after{display:none}
+  .tool-grid{grid-template-columns:repeat(2,1fr)}
+  .row button{grid-template-columns:1fr 40px}
+  .row .kind2{display:none}
+  .panel{padding:30px}
+  .feature,.cta{padding:36px 28px}
+  .block{padding:84px 0}
+  .hero{padding:16px 0 40px;gap:48px}
+  .hero-visual{padding-top:20px}
+}
+@media (max-width:1020px){ .hero-visual{max-width:520px;width:100%;justify-self:center} }
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <nav class="nav" aria-label="Main">
+    <a href="#" class="mark"><span></span>sakhawat</a>
+    <div class="nav-links">
+      <a href="#skills">Skills</a>
+      <a href="#services">Services</a>
+      <a href="#work">Work</a>
+      <a href="#process">Process</a>
+    </div>
+    <a href="#contact" class="btn btn-dark btn-sm">Message me</a>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <div class="hello"><img src="sakhawat.jpg" alt="">Hi, I'm Sakhawat Islam</div>
+      <h1>I make <span class="hl">bots</span> do your Facebook work.</h1>
+      <p>I build desktop tools that post, upload, check and message for you. I also run Facebook ads that sell, and earn as an affiliate marketer myself.</p>
+      <div class="btns">
+        <a href="#contact" class="btn btn-dark">Get a custom tool</a>
+        <a href="#work" class="btn btn-line">See my work</a>
+      </div>
+      <div class="roles"><span>Automation tools</span><span>Facebook ads</span><span>Affiliate marketing</span><span>Websites and SEO</span></div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="portrait">
+        <img src="sakhawat.jpg" alt="Sakhawat Islam">
+        <div class="badge" aria-hidden="true">
+          <svg viewBox="0 0 150 150"><defs><path id="c" d="M75,75 m-56,0 a56,56 0 1,1 112,0 a56,56 0 1,1 -112,0"/></defs>
+            <text><textPath href="#c">BUILD THE BOT • RUN THE ADS • SELL MORE • </textPath></text></svg>
+          <b>S</b>
+        </div>
+        <div class="machine" aria-label="Example of an automation tool running tasks">
+          <div class="m-head"><b>Shipon Automation Hub</b><span class="live">Example run</span></div>
+          <div id="tasks"></div>
+          <div class="m-foot"><span>Tasks finished</span><strong id="count">0</strong></div>
+        </div>
+      </div>
+    </div>
+  </header>
+</div>
+
+<section id="skills" class="block dark">
+  <div class="wrap">
+    <h2 class="h2">My skills</h2>
+    <p class="lede">What I do every day, grouped the way clients usually ask for it.</p>
+    <div class="board">
+      <div class="col">
+        <h3>Automation and code</h3>
+        <p>Tools that run the work for you.</p>
+        <div class="skill"><b>Python</b><small>Desktop tools and bots</small></div>
+        <div class="skill"><b>Browser automation</b><small>Selenium, ixBrowser profiles</small></div>
+        <div class="skill"><b>Facebook automation</b><small>Groups, Reels, inbox, logins</small></div>
+        <div class="skill"><b>Telegram and WhatsApp bots</b><small>Alerts, replies, schedules</small></div>
+        <div class="skill"><b>Android apps</b><small>Small utility apps</small></div>
+      </div>
+      <div class="col">
+        <h3>Marketing</h3>
+        <p>Getting the right people to buy.</p>
+        <div class="skill"><b>Facebook ads</b><small>Setup, targeting, creatives</small></div>
+        <div class="skill new"><b>Affiliate marketing</b><small>Promoting offers for commission</small></div>
+        <div class="skill"><b>Traffic monetization</b><small>Turning Facebook traffic into income</small></div>
+        <div class="skill"><b>Course and product launches</b><small>Landing page to first sale</small></div>
+        <div class="skill"><b>Ad scripts and copy</b><small>Video scripts, ad text</small></div>
+      </div>
+      <div class="col">
+        <h3>Web</h3>
+        <p>Sites that load fast and get found.</p>
+        <div class="skill"><b>WordPress and Divi</b><small>Since 2021</small></div>
+        <div class="skill"><b>WooCommerce</b><small>Online stores</small></div>
+        <div class="skill"><b>PHP and Laravel</b><small>Custom sites, payment flows</small></div>
+        <div class="skill"><b>SEO</b><small>Audits, on-page, speed</small></div>
+        <div class="skill"><b>Hosting and VPS</b><small>Setup and migration</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services" class="block white">
+  <div class="wrap">
+    <h2 class="h2">Four ways I can help you</h2>
+    <p class="lede">Pick what you need. Most clients start with one and add the rest later.</p>
+    <div class="tabs">
+      <div class="tab-list" role="tablist" aria-label="Services">
+        <button class="tab" role="tab" aria-selected="true" aria-controls="p1" id="t1">Automation tools</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="p2" id="t2" tabindex="-1">Facebook ads</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="p3" id="t3" tabindex="-1">Affiliate marketing</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="p4" id="t4" tabindex="-1">Websites and SEO</button>
+      </div>
+      <div>
+        <div class="panel show" role="tabpanel" id="p1" aria-labelledby="t1">
+          <h3>Stop doing the same clicks every day.</h3>
+          <p>Tell me the task you repeat. I build a Windows desktop tool that does it for you, with a simple screen anyone on your team can use.</p>
+          <ul class="chips"><li>Group auto-posting</li><li>Reels bulk upload</li><li>Bulk SMS and messages</li><li>ixBrowser profile automation</li><li>Login checkers</li><li>Load testing</li></ul>
+        </div>
+        <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden>
+          <h3>Ads that reach people who buy.</h3>
+          <p>I set up campaigns around one goal, sales, and keep testing audiences and creatives until the numbers make sense for you.</p>
+          <ul class="chips"><li>Campaign setup</li><li>Audience targeting</li><li>Creatives and ad copy</li><li>Course and product launches</li><li>Bangladesh market</li></ul>
+        </div>
+        <div class="panel" role="tabpanel" id="p3" aria-labelledby="t3" hidden>
+          <h3>Earn from products you don't have to make.</h3>
+          <p>I do affiliate marketing myself, so I know what works: picking offers, building traffic from Facebook, and pages that turn clicks into commission. I can set it up for you or teach you how.</p>
+          <ul class="chips"><li>Choosing offers</li><li>Facebook traffic</li><li>Landing pages</li><li>Link tracking</li><li>Traffic monetization</li></ul>
+        </div>
+        <div class="panel" role="tabpanel" id="p4" aria-labelledby="t4" hidden>
+          <h3>A website that loads fast and gets found.</h3>
+          <p>From a simple landing page for your ads to a full WooCommerce store, built clean and checked for Google.</p>
+          <ul class="chips"><li>Landing pages</li><li>WordPress and Divi</li><li>WooCommerce</li><li>Technical SEO</li><li>Speed fixes</li></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="work" class="block">
+  <div class="wrap">
+    <h2 class="h2">Things I've built</h2>
+    <p class="lede">My own tools, a free learning site, and client work.</p>
+
+    <div class="feature">
+      <div>
+        <span class="kind">Flagship desktop app</span>
+        <h3>Shipon Automation Hub</h3>
+        <p>All my automation tools in one app. Open it, pick a tool, load your list, press start.</p>
+      </div>
+      <div class="tool-grid" aria-label="Tools inside the hub">
+        <span>Group poster</span><span>ReelsBot</span><span>SMS tool</span><span>Login checker</span><span>ixBrowser</span><span>Tools store</span>
+      </div>
+    </div>
+
+    <div class="index">
+      <div class="row" data-open><button aria-expanded="true"><span class="name">Funisnyu, URL shortener</span><span class="kind2">Web app</span><span class="plus" aria-hidden="true"></span></button>
+        <div class="detail"><div><p>I also built this site. A free URL shortener for affiliate marketers and Facebook ad buyers: short links plus google.com share links, click tracking by country, device and source with bots filtered out, QR codes, bulk shortening and an API. Paid plans take bKash, Nagad and Binance. <a href="https://funisnyu.com/" target="_blank" rel="noopener">Open the live site</a></p></div></div></div>
+      <div class="row"><button aria-expanded="false"><span class="name">Facebook Group Auto-Poster</span><span class="kind2">Desktop app</span><span class="plus" aria-hidden="true"></span></button>
+        <div class="detail"><div><p>Schedules posts and publishes them to many Facebook groups on its own, so you don't post group by group.</p></div></div></div>
+      <div class="row"><button aria-expanded="false"><span class="name">ReelsBot</span><span class="kind2">Desktop app</span><span class="plus" aria-hidden="true"></span></button>
+        <div class="detail"><div><p>Uploads and manages Reels in bulk. Drop in a folder of videos and let it work.</p></div></div></div>
+      <div class="row"><button aria-expanded="false"><span class="name">FB SMS Tool</span><span class="kind2">Desktop app</span><span class="plus" aria-hidden="true"></span></button>
+        <div class="detail"><div><p>Sends bulk messages and tracks each campaign, so you know who got what.</p></div></div></div>
+      <div class="row"><button aria-expanded="false"><span class="name">ixBrowser Automation</span><span class="kind2">Desktop app</span><span class="plus" aria-hidden="true"></span></button>
+        <div class="detail"><div><p>Opens, manages and automates many browser profiles at once.</p></div></div></div>
+      <div class="row"><button aria-expanded="false"><span class="name">Band Seven, IELTS prep</span><span class="kind2">Website</span><span class="plus" aria-hidden="true"></span></button>
+        <div class="detail"><div><p>A free IELTS Academic course: placement test, 12-week plan, practice and a full mock test. <a href="https://sakhawatdt.github.io/IELTS/" target="_blank" rel="noopener">Open the live site</a></p></div></div></div>
+      <div class="row"><button aria-expanded="false"><span class="name">GHOSTUD SEO</span><span class="kind2">Client work</span><span class="plus" aria-hidden="true"></span></button>
+        <div class="detail"><div><p>A full SEO audit and content strategy for a WooCommerce store.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="process" class="block white">
+  <div class="wrap">
+    <h2 class="h2">How a project goes</h2>
+    <p class="lede">Clear steps, and you see it working before delivery.</p>
+    <div class="steps">
+      <div class="step"><h3>You tell me the task</h3><p>The work you repeat every day, or the product you want to sell.</p></div>
+      <div class="step"><h3>I send a plan</h3><p>The simplest tool or campaign that solves it, with a fixed price.</p></div>
+      <div class="step"><h3>You see a demo</h3><p>I build it, test it on real data and show you it working.</p></div>
+      <div class="step"><h3>You get it running</h3><p>Ready-to-use tool or live campaign, plus help after delivery.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="block" style="padding-bottom:30px">
+  <div class="wrap">
+    <div class="cta">
+      <img class="face" src="sakhawat.jpg" alt="Sakhawat Islam">
+      <div>
+        <h2>Tell me what you do by hand.</h2>
+        <p>Send a message with the task or the product. I'll reply with a plan and a price.</p>
+      </div>
+      <div class="ways">
+        <a class="way" href="https://wa.me/8801840023202" target="_blank" rel="noopener"><span>WhatsApp</span><small>+880 1840-023202</small></a>
+        <a class="way" href="https://www.facebook.com/sakhawatback" target="_blank" rel="noopener"><span>Facebook</span><small>Md Sakhawat</small></a>
+        <a class="way" href="https://github.com/sakhawatdt" target="_blank" rel="noopener"><span>GitHub</span><small>sakhawatdt</small></a>
+      </div>
+    </div>
+    <footer><span>© 2026 Sakhawat Islam</span><span>Automation tools, Facebook ads and affiliate marketing</span></footer>
+  </div>
+</section>
+
+<script>
+(function(){
+  const tasks=[
+    {ic:"📣",t:"Post offer to 120 groups"},
+    {ic:"🎬",t:"Upload 48 reels"},
+    {ic:"🔑",t:"Check 300 logins"},
+    {ic:"💬",t:"Message page inbox"}
+  ];
+  const box=document.getElementById('tasks'), count=document.getElementById('count');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  box.innerHTML=tasks.map(k=>`<div class="task"><div class="ic">${k.ic}</div><div><div class="t">${k.t}</div><div class="bar"><span></span></div></div><div class="st">Waiting</div></div>`).join('');
+  const els=[...box.children]; let total=0;
+  const set=(e,i,state)=>{const bar=e.querySelector('.bar span'),st=e.querySelector('.st'),ic=e.querySelector('.ic');
+    if(state==='wait'){e.className='task';bar.style.width='0';st.textContent='Waiting';ic.textContent=tasks[i].ic;}
+    if(state==='done'){e.className='task done';bar.style.width='100%';st.textContent='Done';ic.textContent='✓';}};
+  function runOne(i){return new Promise(res=>{
+    const e=els[i],bar=e.querySelector('.bar span'),st=e.querySelector('.st');
+    const dur=1300+Math.random()*900,t0=performance.now();
+    (function tick(now){const p=Math.min(1,(now-t0)/dur),v=1-Math.pow(1-p,2);
+      bar.style.width=(v*100)+'%';st.textContent=Math.round(v*100)+'%';
+      if(p<1)requestAnimationFrame(tick);else{set(e,i,'done');count.textContent=++total;res();}})(t0);});}
+  async function loop(){for(;;){els.forEach((e,i)=>set(e,i,'wait'));await new Promise(r=>setTimeout(r,600));
+    for(let i=0;i<els.length;i++)await runOne(i);await new Promise(r=>setTimeout(r,2600));}}
+  if(reduce){els.forEach((e,i)=>set(e,i,'done'));count.textContent=els.length;}else loop();
+})();
+
+(function(){
+  const tabs=[...document.querySelectorAll('[role=tab]')];
+  function select(t){tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;
+    const p=document.getElementById(x.getAttribute('aria-controls'));p.hidden=!on;p.classList.toggle('show',on);});}
+  tabs.forEach((t,i)=>{t.addEventListener('click',()=>select(t));
+    t.addEventListener('keydown',e=>{let n=null;
+      if(e.key==='ArrowDown'||e.key==='ArrowRight')n=tabs[(i+1)%tabs.length];
+      if(e.key==='ArrowUp'||e.key==='ArrowLeft')n=tabs[(i-1+tabs.length)%tabs.length];
+      if(n){e.preventDefault();select(n);n.focus();}});});
+})();
+
+document.querySelectorAll('.row button').forEach(b=>b.addEventListener('click',()=>{
+  const r=b.parentElement,open=r.hasAttribute('data-open');
+  if(open){r.removeAttribute('data-open');b.setAttribute('aria-expanded','false');}
+  else{r.setAttribute('data-open','');b.setAttribute('aria-expanded','true');}
+}));
+</script>
+</body>
+</html>
